@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$ and every permutation $\\pi\\in S_n$ of $[n]=\\{1,\\ldots,n\\}$",
+      "id": "domain",
+      "lean_fragment": "∀ (n : ℕ) (p u : Perm (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To compute $F$, put the largest element of each cycle first, including singleton cycles. Order the cycles by increasing largest element and erase the parentheses. Its inverse starts a cycle at each left-to-right maximum.",
+      "id": "canonical-foata",
+      "lean_fragment": "def l4hMaoRow10IsCycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) :\n    Decidable (l4hMaoRow10IsCycleMax p x) := by\n  unfold l4hMaoRow10IsCycleMax\n  infer_instance\n\n/-- Include singleton cycles and follow the permutation from the chosen representative. -/\ndef l4hMaoRow10CycleWord {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- The Foata word lists cycles in increasing order of their largest labels. -/\ndef l4hMaoRow10FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (l4hMaoRow10IsCycleMax p)).sort (· ≤ ·)).flatMap\n    (l4hMaoRow10CycleWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operation $Q^2$ reverses the positions and replaces each value $a$ by $n+1-a$. The composition applies $F$, then $Q^2$, then $F^{-1}$, then $I$.",
+      "id": "rotation-inversion",
+      "lean_fragment": "l4hMaoRow10FoataWord u = (l4hMaoRow10FoataWord p).reverse.map Fin.rev →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{exc}(\\pi)$ count the positions $i$ with $\\pi(i)>i$ and let $\\operatorname{wexc}(\\pi)$ count the positions $i$ with $\\pi(i)\\ge i$.",
+      "id": "excedance-counts",
+      "lean_fragment": "def l4hMaoRow10Exc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i < p i)).card\n\n/-- Counts positions i with i ≤ p(i), including fixed points. -/\ndef l4hMaoRow10Wexc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i ≤ p i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table 4, row 10 proposes the telescoping function $f=\\operatorname{exc}$ with constant $n$. Does the following pointwise identity hold?\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n=\\operatorname{exc}(\\pi)-\\operatorname{exc}(\\tau(\\pi))+n.\n$$",
+      "id": "pointwise-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    l4hMaoRow10FoataWord u = (l4hMaoRow10FoataWord p).reverse.map Fin.rev →\n    l4hMaoRow10Wexc p + l4hMaoRow10Exc p =\n      l4hMaoRow10Exc p - l4hMaoRow10Exc u.symm + (n : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-864131d73fa04b40164d26095003a0dd34d3f5ad",
+  "reading": {
+    "en": {
+      "contribution": "The formal target spells out the canonical Foata word, its reverse complement and the final inversion, and asks for the prescribed function exc to satisfy the signed identity for all sizes, including the empty permutation.",
+      "credit": "Peter Mao posed the conjectured function in Foatic Homomesy, arXiv:2610.40882v1 (2026), Section 7, Table 4 row 10 and its caption, pp. 35–36. Mao's Lemmas 5.1–5.3 on pp. 12–14 imply the identity. The Lean formalization uses basic Foata definitions and lemmas from TrureTuring at 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "A specified telescoping function yields an equality at each permutation and gives average n for the sum of weak and strict excedance counts on every orbit of the rotation–inversion action.",
+      "statement": "For every integer $n\\ge 0$ and every permutation $\\pi\\in S_n$ of $[n]=\\{1,\\ldots,n\\}$, set $\\tau=I\\circ F^{-1}\\circ Q^2\\circ F$, where $F$ is the Foata bijection, $Q^2$ is reverse complementation of a one-line word, and $I$ inverts a permutation. Let $\\operatorname{exc}(\\pi)$ count the positions $i$ with $\\pi(i)>i$ and let $\\operatorname{wexc}(\\pi)$ count the positions $i$ with $\\pi(i)\\ge i$.\n\nTable 4, row 10 proposes the telescoping function $f=\\operatorname{exc}$ with constant $n$. Does the following pointwise identity hold?\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n=\\operatorname{exc}(\\pi)-\\operatorname{exc}(\\tau(\\pi))+n.\n$$",
+      "title": "Mao’s Foatic Homomesy, Table 4 row 10, on the rotation–inversion telescoping identity"
+    },
+    "zh": {
+      "contribution": "形式目标用规范 Foata 字、反转补值和最后的求逆表达原作用，核查指定函数 exc 的有符号等式，涵盖所有规模及空置换。",
+      "credit": "Peter Mao 在《Foatic Homomesy》arXiv:2610.40882v1（2026）第 7 节表 4 第 10 行及表注（第 35–36 页）提出指定函数。该等式由同文第 12–14 页引理 5.1–5.3 推出。Lean 形式化复用 TrureTuring 固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 的 Foata 定义与引理。",
+      "motivation": "指定伸缩函数给出每个置换处的等式。沿旋转–求逆作用的任一轨道求和，弱超越数与严格超越数之和的平均值为 n。",
+      "statement": "对每个整数 $n\\ge 0$ 和 $[n]=\\{1,\\ldots,n\\}$ 上的每个置换 $\\pi\\in S_n$，令 $\\tau=I\\circ F^{-1}\\circ Q^2\\circ F$，其中 $F$ 为 Foata 双射，$Q^2$ 对单行字作反转补值，$I$ 对置换求逆。令 $\\operatorname{exc}(\\pi)$ 为满足 $\\pi(i)>i$ 的位置数（严格超越数），令 $\\operatorname{wexc}(\\pi)$ 为满足 $\\pi(i)\\ge i$ 的位置数（弱超越数）。\n\n表 4 第 10 行提出伸缩函数 $f=\\operatorname{exc}$，常数为 $n$。下列逐点恒等式是否成立？\n\n$$\n\\operatorname{wexc}(\\pi)+\\operatorname{exc}(\\pi)\n=\\operatorname{exc}(\\pi)-\\operatorname{exc}(\\tau(\\pi))+n.\n$$",
+      "title": "Peter Mao《Foatic Homomesy》表 4 第 10 行的旋转–求逆伸缩恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202818-E8C4-MaoFoaticTable4Row10RotationInversionTelescoping",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+    "correspondence": {
+      "conclusion": "wexc(p) + exc(p) = exc(p) − exc(τ(p)) + n for the specified f = exc.",
+      "correspondence": "Fin n uses the same order as [n] after shifting by one. The Foata word condition gives u = F⁻¹(Q²(F(p))), and u.symm is the outer inversion in the action.",
+      "definitions": "Canonical Foata word, reverse complementation, inversion, strict and weak excedance counts.",
+      "hypotheses": "Any natural size and permutation, with u specified by the rotated Foata word.",
+      "reviewer": "site-review-krbQADfb5ecEJOwfZR8CfXGerGx-dO8PugKFICIGuik",
+      "scope": "The full pointwise assertion in Table 4 row 10, for every n ≥ 0 and p ∈ S_n.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, Section 7, Table 4 row 10 and caption, pp. 35–36."
+    },
+    "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+    "domains": "n ∈ ℕ, p and u are permutations of Fin n, and the counts and identity are over ℤ.",
+    "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+    "preparer": "site-publication-864131d73fa04b40164d26095003a0dd34d3f5ad",
+    "reviewer": "site-review-krbQADfb5ecEJOwfZR8CfXGerGx-dO8PugKFICIGuik",
+    "source_sha256": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f",
+    "target_digest": "6a22b37ea70c5e7e3f3c689b85ca38dbe4030af300162018c337637d1eff6178"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "Section 7, Table 4, row 10 and caption, printed and PDF p. 36. The list of conjectured functions is introduced on p. 35.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao states the specified function in Table 4 and reports exact checks at sizes 4, 5, 6 and 7. The pointwise identity follows from his Lemmas 5.1–5.3. Writing u = F⁻¹(Q²(F(π))), Lemmas 5.1 and 5.2 give exc(I(u)) = anxc(u) = des(Q²(F(π))). Lemma 5.3 gives des(Q²(F(π))) = des(F(π)) = anxc(π), since reversal and complementation each exchange ascents and descents. The positions counted by anxc(π) and wexc(π) partition [n], yielding the stated equality.",
+    "revision": "864131d73fa04b40164d26095003a0dd34d3f5ad",
+    "sha256": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f"
+  },
+  "source_digest": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f",
+  "sources": {
+    "README.md": {
+      "sha256": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\nopen Equiv Equiv.Perm\n\n/-- The representative of a cycle is its largest label. -/\ndef l4hMaoRow10IsCycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) :\n    Decidable (l4hMaoRow10IsCycleMax p x) := by\n  unfold l4hMaoRow10IsCycleMax\n  infer_instance\n\n/-- Include singleton cycles and follow the permutation from the chosen representative. -/\ndef l4hMaoRow10CycleWord {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- The Foata word lists cycles in increasing order of their largest labels. -/\ndef l4hMaoRow10FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (l4hMaoRow10IsCycleMax p)).sort (· ≤ ·)).flatMap\n    (l4hMaoRow10CycleWord p)\n\n/-- Counts positions i with i < p(i). -/\ndef l4hMaoRow10Exc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i < p i)).card\n\n/-- Counts positions i with i ≤ p(i), including fixed points. -/\ndef l4hMaoRow10Wexc {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => i ≤ p i)).card\n\n/-- The word equation specifies u = F⁻¹(Q²(F(p))). One Foatic step gives u.symm. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    l4hMaoRow10FoataWord u = (l4hMaoRow10FoataWord p).reverse.map Fin.rev →\n    l4hMaoRow10Wexc p + l4hMaoRow10Exc p =\n      l4hMaoRow10Exc p - l4hMaoRow10Exc u.symm + (n : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "6a22b37ea70c5e7e3f3c689b85ca38dbe4030af300162018c337637d1eff6178"
+  },
+  "target_id": "proposition"
+}
