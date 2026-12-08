@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+      "clause": "domain",
+      "conclusion": "The equality holds for every size and every input permutation.",
+      "definitions": "Perm (Fin n) models the bijections of [n].",
+      "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+      "hypotheses": "There is no hypothesis restricting n or p. The hypothesis on u specifies the intermediate inverse Foata image.",
+      "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+      "quantifiers": "Mao Definition 2.2 quantifies over every n ≥ 0 and every permutation of [n]. Order and all index comparisons are preserved by adding one to each Fin n index.",
+      "scope_and_credit": "Mao introduced row 10 and its exact finite checks at n = 4, 5, 6, 7. The all-size pointwise proof follows from Mao's Lemmas 5.1–5.3, with the Foata word and inverse lemmas reused from the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+      "clause": "canonical-foata",
+      "conclusion": "The Lean Foata word agrees with the canonical word of the paper.",
+      "definitions": "Mao Definitions 2.4 and 2.9 use the largest label first in each cycle and sort those labels in increasing order. The branch for p x = x retains singleton cycles. The rest follows p via p.toList. Sorting and concatenating gives exactly the canonical cycle word.",
+      "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+      "hypotheses": "SameCycle includes x itself. Every cycle has a unique largest representative in the finite total order.",
+      "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+      "quantifiers": "The cycle maximum test ranges over the entire SameCycle class of its representative.",
+      "scope_and_credit": "Mao introduced row 10 and its exact finite checks at n = 4, 5, 6, 7. The all-size pointwise proof follows from Mao's Lemmas 5.1–5.3, with the Foata word and inverse lemmas reused from the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+      "clause": "rotation-inversion",
+      "conclusion": "The permutation in the last excedance count is exactly the rotation–inversion action on p.",
+      "definitions": "Mao Definitions 2.10–2.11 specify Q² = C ∘ R and the A–B action with A first on the Foata word. Reversing the list and applying Fin.rev to values has the effect of reverse complementation. Under the label shift Fin.rev is a ↦ n+1−a.",
+      "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+      "hypotheses": "The word equation specifies u = F⁻¹(Q²(F(p))). Taking u.symm in the conclusion applies the outer inversion.",
+      "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+      "quantifiers": "The word condition has a unique u for each n and p.",
+      "scope_and_credit": "Mao introduced row 10 and its exact finite checks at n = 4, 5, 6, 7. The all-size pointwise proof follows from Mao's Lemmas 5.1–5.3, with the Foata word and inverse lemmas reused from the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+      "clause": "excedance-counts",
+      "conclusion": "Integer subtraction preserves the signed difference of the paper.",
+      "definitions": "Mao Definitions 2.5 and 2.7 count the positions with p i > i and p i ≥ i respectively. Lean uses i < p i and i ≤ p i, including fixed points in the weak count.",
+      "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+      "hypotheses": "The counts are cast from finite cardinalities to integers.",
+      "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+      "quantifiers": "Both filters range over all indices of p.",
+      "scope_and_credit": "Mao introduced row 10 and its exact finite checks at n = 4, 5, 6, 7. The all-size pointwise proof follows from Mao's Lemmas 5.1–5.3, with the Foata word and inverse lemmas reused from the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+      "clause": "pointwise-identity",
+      "conclusion": "The left and right sides of the Lean equality are exactly those of the prescribed pointwise identity.",
+      "definitions": "The row specifies wexc + exc as the statistic, exc as the function and n as the constant.",
+      "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+      "hypotheses": "Use the written order f(p) − f(τ(p)) + n from Table 4's caption and Lemma 4.1, Eq. (1).",
+      "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+      "quantifiers": "Every p is covered and the identity holds at p before any orbit summation.",
+      "scope_and_credit": "Mao introduced row 10 and its exact finite checks at n = 4, 5, 6, 7. The all-size pointwise proof follows from Mao's Lemmas 5.1–5.3, with the Foata word and inverse lemmas reused from the pinned TrureTuring module.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f41342f6407cf16b299fbf7e12522d87229238f37397fe70139d4f8cdf3d758",
+  "repository": "lean4human/L4H-20261208-202818-E8C4-MaoFoaticTable4Row10RotationInversionTelescoping",
+  "reviewer_operation": "site-review-krbQADfb5ecEJOwfZR8CfXGerGx-dO8PugKFICIGuik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definitions 2.2, 2.4–2.5, 2.7 and 2.9–2.11 from the fixed paper match the frozen definitions. Equation (1) and Table 4's caption fix the sign, and row 10 fixes the action, statistic, function and constant. The Lean word equation is equivalent to applying the inverse Foata bijection to the reverse-complemented word. The empty case is covered. Mao's Lemmas 5.1–5.3 give exc(τ(p)) = anxc(p) and weak excedances are the complementary positions, proving the claimed equality.",
+  "source_digest": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f",
+  "target_id": "proposition"
+}
