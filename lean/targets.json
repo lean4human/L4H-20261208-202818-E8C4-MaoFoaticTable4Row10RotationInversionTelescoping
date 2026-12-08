@@ -24,6 +24,30 @@
           "value": "给定函数在每个置换处给出精确等式。沿旋转–求逆 Foatic 作用的任一轨道求和，函数差首尾相消，弱超越数与严格超越数之和的轨道平均值为 n。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the canonical words are empty and both counts are zero. At n = 1 there is only the identity permutation, with weak count 1 and strict count 0.",
+        "correspondence": {
+          "conclusion": "wexc(p) + exc(p) = exc(p) − exc(τ(p)) + n for the specified f = exc.",
+          "correspondence": "Fin n uses the same order as [n] after shifting by one. The Foata word condition gives u = F⁻¹(Q²(F(p))), and u.symm is the outer inversion in the action.",
+          "definitions": "Canonical Foata word, reverse complementation, inversion, strict and weak excedance counts.",
+          "hypotheses": "Any natural size and permutation, with u specified by the rotated Foata word.",
+          "reviewer": "site-review-krbQADfb5ecEJOwfZR8CfXGerGx-dO8PugKFICIGuik",
+          "scope": "The full pointwise assertion in Table 4 row 10, for every n ≥ 0 and p ∈ S_n.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, Section 7, Table 4 row 10 and caption, pp. 35–36."
+        },
+        "dependencies": "The frozen target imports three Mathlib modules. Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 checked the frozen target, the complete solution and the action correspondence with the fixed TrureTuring commit.",
+        "domains": "n ∈ ℕ, p and u are permutations of Fin n, and the counts and identity are over ℤ.",
+        "evidence": {
+          "audit_sha256": "240952d7824fef653c7354b2b61e5729ba72cce308affd0aff364ee452719ff3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f41342f6407cf16b299fbf7e12522d87229238f37397fe70139d4f8cdf3d758"
+        },
+        "nonvacuity": "For every positive n the canonical word is the one-line word of foataForward. The checked inverse laws supply exactly one u for every rotated word. The checked zero-size word theorem gives the condition for the unique empty permutation.",
+        "preparer": "site-publication-864131d73fa04b40164d26095003a0dd34d3f5ad",
+        "reviewer": "site-review-krbQADfb5ecEJOwfZR8CfXGerGx-dO8PugKFICIGuik",
+        "source_sha256": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f",
+        "target_digest": "6a22b37ea70c5e7e3f3c689b85ca38dbe4030af300162018c337637d1eff6178"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "864131d73fa04b40164d26095003a0dd34d3f5ad",
         "sha256": "b4b13ffac69764e983a452c22e5013c993b4218cb4713392d4e983434103372f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a22b37ea70c5e7e3f3c689b85ca38dbe4030af300162018c337637d1eff6178"
     }
   }
